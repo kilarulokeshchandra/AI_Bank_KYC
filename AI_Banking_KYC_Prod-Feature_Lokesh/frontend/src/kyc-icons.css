@@ -1,0 +1,8 @@
+/* Green check icon for KYC passed */
+.kyc-check {
+  color: #22c55e;
+  font-size: 1.3em;
+  margin-left: 0.5em;
+  vertical-align: middle;
+  display: inline-block;
+}

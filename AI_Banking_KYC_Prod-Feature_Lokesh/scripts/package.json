@@ -1,0 +1,11 @@
+{
+  "name": "kyc-doc-tools",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "render-pdf": "node render_pdf.js"
+  },
+  "dependencies": {
+    "puppeteer": "^21.3.8"
+  }
+}

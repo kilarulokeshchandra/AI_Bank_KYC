@@ -1,0 +1,191 @@
+/* App.css - clean, modern auth UI */
+:root{
+  --bg:#f4f6f8;
+  --card:#ffffff;
+  --primary:#2563eb;
+  --accent:#06b6d4;
+  --muted:#94a3b8;
+  --danger:#ef4444;
+  --radius:12px;
+  --shadow: 0 6px 24px rgba(16,24,40,0.08);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+*{box-sizing:border-box}
+html,body,#root{height:100%}
+body{
+  margin:0;
+  background: radial-gradient(circle at 10% 10%, rgba(6,182,212,0.04), transparent 10%), linear-gradient(180deg, #f0f6ff 0%, #f8fbff 100%);
+  color:#0f172a;
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+  position: relative;
+  z-index: 1;
+} 
+
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+/* Layout */
+.app-header{
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+  height:64px;
+  background: linear-gradient(90deg, rgba(255,255,255,0.9), rgba(250,251,255,0.95));
+  backdrop-filter: blur(4px);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 1.25rem;
+  box-shadow: 0 6px 18px rgba(15,23,42,0.06);
+  z-index:1000;
+}
+
+.app-header .header-left, .app-header .header-right{display:flex;align-items:center}
+.app-header .header-title{font-weight:700;margin-left:0.5rem}
+.app-header .header-right { gap:0.5rem; }
+
+.app-wrap{
+  min-height:100vh;
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+  padding:3rem;
+  padding-top:6.5rem; /* space for header */
+}
+
+.auth-grid{
+  display:grid;
+  grid-template-columns: 420px 420px;
+  gap:1rem;
+  align-items:start;
+}
+
+/* Card */
+.card{
+  background:var(--card);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:2rem;
+  width:100%;
+  max-width: 480px;
+}
+
+.logcard{
+  background:var(--card);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:2rem;
+  width:80%;
+  max-width: 480px;
+}
+
+.brand{
+  display:flex;
+  gap:0.75rem;
+  align-items:center;
+  margin-bottom:1rem;
+}
+.brand .logo{
+  width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--primary),var(--accent));display:flex;align-items:center;justify-content:center;color:white;font-weight:700;
+}
+.brand h1{font-size:1.1rem;margin:0}
+
+/* Form fields */
+.form-row{margin-bottom:0.75rem}
+.input{
+  width:100%;
+  padding:0.65rem 0.75rem;
+  border-radius:8px;
+  border:1px solid #e6edf3;
+  background:#fbfdff;
+  font-size:0.95rem;
+  color:inherit;
+  outline:none;
+  transition:box-shadow .12s, border-color .12s;
+}
+.input:focus{box-shadow:0 4px 18px rgba(37,99,235,0.12); border-color:var(--primary)}
+.input[type="file"] { padding: 0.35rem; }
+
+/* select */
+.select{appearance:none;padding-right:2.5rem;background-image:linear-gradient(45deg,transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position:calc(100% - 12px) calc(1rem + 4px), calc(100% - 6px) calc(1rem + 4px); background-size:6px 6px,6px 6px; background-repeat:no-repeat;}
+
+/* small text and errors */
+.field-note{font-size:0.8rem;color:var(--muted);margin-top:0.35rem}
+.error{color:var(--danger);font-size:0.85rem;margin-top:0.35rem}
+
+/* buttons */
+.btn{
+  padding:0.7rem 1rem;border-radius:10px;border:0;font-weight:600;cursor:pointer;font-size:0.95rem;
+}
+.btn-primary{background:linear-gradient(90deg,var(--primary),#3b82f6);color:white;box-shadow:0 6px 18px rgba(37,99,235,0.12)}
+.btn-secondary{background:#f8fafc;color:var(--primary);border:1px solid #e6eefb}
+
+/* toast notifications */
+.toast {
+  position: fixed;
+  top: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.65rem 0.9rem;
+  border-radius: 10px;
+  z-index: 9999;
+  min-width: 240px;
+  max-width: calc(100% - 2rem);
+  box-sizing: border-box;
+  font-weight: 600;
+  box-shadow: 0 6px 18px rgba(16,24,40,0.06);
+}
+.toast-success { background: linear-gradient(90deg,#10b981,#06b6d4); color: #fff; }
+.toast-error { background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; }
+
+/* subtle note under login/register */
+.info-note {
+  color: var(--muted);
+  background: transparent;
+  padding: 0.25rem 0;
+  font-size: 0.95rem;
+  text-align: left;
+}
+
+/* utilities */
+.row{display:flex;gap:0.75rem;align-items:center}
+.center{display:flex;justify-content:center;align-items:center}
+.small{font-size:0.85rem;color:var(--muted)}
+
+/* modal for admin doc preview */
+.modal-overlay{position:fixed;inset:0;background:rgba(2,6,23,0.6);display:flex;align-items:center;justify-content:center;z-index:99999}
+.modal-content{background:var(--card);width:80%;max-width:1500px;height:80vh;border-radius:12px;padding:1.25rem;overflow:auto;box-shadow:0 12px 36px rgba(2,6,23,0.4);position:relative}
+.modal-close{position:absolute;right:10px;top:10px;border:0;background:transparent;font-size:1.6rem;cursor:pointer}
+
+.doc-details {
+  margin-top: 1rem;
+  font-size: 1.05em;
+}
+.doc-details strong {
+  color: #2563eb;
+}
+.doc-details .error {
+  color: #ef4444;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  padding: 0.75em 1em;
+  margin-bottom: 1em;
+  font-size: 1em;
+}
+
+/* responsiveness */
+@media (max-width: 900px){
+  .auth-grid{grid-template-columns:1fr; padding:0 1rem}
+  .card{padding:1.25rem}
+}
+
+/* larger layout for admin */
+.auth-grid.admin-mode{grid-template-columns: 480px 720px; gap:1rem;}
+.auth-grid.admin-mode .card{max-width:none}
+.auth-grid.admin-mode .brand .logo{width:56px;height:56px}

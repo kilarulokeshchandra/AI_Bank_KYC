@@ -1,0 +1,13 @@
+flowchart LR
+  Browser[User] --> Frontend[React-Frontend]
+  AdminUser[Admin] --> Frontend
+  Frontend --> Backend[FastAPI-Backend]
+  Backend --> Postgres[Postgres-5432]
+  Backend --> FileSystem[uploads-local-or-S3]
+  Backend --> OCRModule[OCR-Module]
+  OCRModule --> OCR_Engine[Paddle_Tesseract_ocrmypdf]
+  Backend --> Frontend
+  Backend --> Queue[Redis-or-RabbitMQ]
+  Queue --> Worker[OCR-Worker]
+  Worker --> FileSystem
+  Worker --> Postgres

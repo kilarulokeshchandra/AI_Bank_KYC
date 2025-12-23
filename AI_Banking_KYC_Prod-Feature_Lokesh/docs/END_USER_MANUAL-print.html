@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>End User Manual — AI Banking KYC</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
+  <style>
+    /* General styles */
+    body{font-family: -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,serif;color:#111;background:white;padding:24px;}
+    .container{max-width:900px;margin:0 auto}
+    .controls{display:flex;gap:8px;justify-content:flex-end;margin-bottom:16px}
+    .btn{background:#2563eb;color:#fff;padding:8px 12px;border-radius:6px;border:0;cursor:pointer;font-weight:600}
+    .btn.secondary{background:#6b7280}
+    #content{padding:18px;border:1px solid #e6eef7;border-radius:8px;}
+
+    /* A4 / print layout */
+    @page { size: A4; margin: 20mm }
+    .print-header, .print-footer {
+      position: fixed; left: 0; right: 0; color:#6b7280; font-size:12px; display:block; padding:6px 24px;
+    }
+    .print-header { top: 0; border-bottom: 1px solid #e6eef7; background: #fff }
+    .print-footer { bottom: 0; border-top: 1px solid #e6eef7; background: #fff; text-align: right }
+
+    /* make space for header/footer in content */
+    @media print{
+      .controls{display:none}
+      body{padding:0}
+      #content{border:0; margin-top: 40mm; margin-bottom: 20mm}
+      .container{max-width:100%}
+    }
+
+    /* CSS page counters for supporting UA (may work in Chrome/Edge/PDF engines that support it) */
+    .page-number:after { content: counter(page)"/"counter(pages) }
+
+    /* Markdown styling */
+    #content h1, #content h2, #content h3{color:#0f172a}
+    #content pre{background:#0f172a;color:#fff;padding:12px;border-radius:6px;overflow:auto}
+    #content code{background:#f3f4f6;padding:2px 4px;border-radius:4px}
+    #content blockquote{border-left:4px solid #e6eef7;padding:8px 12px;background:#fbfdff}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="controls">
+      <button class="btn" id="printBtn">Print / Save as PDF</button>
+      <button class="btn secondary" id="openMdBtn">Open Markdown Source</button>
+    </div>
+
+    <!-- Fixed header and footer for print -->
+    <div class="print-header">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div style="display:flex;gap:12px;align-items:center;">
+          <!-- Inline TCS logo -->
+          <svg width="48" height="36" viewBox="0 0 48 36" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="48" height="36" rx="6" fill="#2563eb"/>
+            <text x="24" y="23" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" fill="#fff" font-weight="700">TCS</text>
+          </svg>
+          <div>
+            <div style="font-weight:700">AI Banking KYC — End User Manual</div>
+            <div style="font-size:11px;color:#94a3b8">TCS Bank Ltd.</div>
+          </div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-size:12px;color:#94a3b8">Generated: 2025-12-22</div>
+        </div>
+      </div>
+    </div>
+    <div class="print-footer">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div style="font-size:11px;color:#6b7280">TCS Bank Ltd. • support@tcsbank.com</div>
+        <div>Page <span class="page-number"></span></div>
+      </div>
+    </div>
+
+    // Markdown source (embedded)
+    const md = `
+# End User Manual — AI Banking KYC 📘
+
+Version: 0.1
+Date: 2025-12-22
+
+---
+
+## Overview ✨
+This guide helps end users (customers) use the KYC web application to register, sign in, upload identity documents, check KYC status and download results. It describes screens, step-by-step workflows, help tips and troubleshooting actions.
+
+> Note: This manual covers the end-user experience (non-admin). For admin tasks, see the Admin Guide (separate document).
+
+---
+
+## Quick Start 🚀
+1. Open the app: http://localhost:3000 (or the deployed URL provided by your organization).
+2. Register a new account (if you don't have one).
+3. Sign in using your username and password.
+4. Upload the required documents (ID proof, Address proof, Photo).
+5. Monitor the upload status in **My Uploads**. If any file fails OCR, follow the guidance to re-upload.
+
+---
+
+## Screens & UI Elements (Description) 🖥️
+
+### Header Bar (top) 🔧
+- **Brand / Title**: App name on the left (`KYC Dashboard`).
+- **Right**: shows **Signed in: <username>** when authenticated and a **Logout** button. When not authenticated, shows **Sign in** and **Register** buttons.
+
+### Login / Register Screen
+- **Sign in form**: `Username`, `Password`, `Login` button.
+- **Register form**: Fields for `Username`, `Password`, `Email` (optional), `Phone`, `Gender`, `DOB`, and a `Register` button.
+- Validation is enforced and helpful inline errors are shown.
+
+### Dashboard / Main Screen
+- When logged out, you see the `Sign in` / `Register` card.
+- When logged in, you see the **Logged in as** summary widget, **Profile**, **Upload documents**, and **My Uploads**.
+- **Toasts** (green/red banners) show brief success or error messages at the top.
+
+### Upload Documents screen
+- Fields to attach **ID Proof**, **Address Proof**, and **Photo**.
+- Buttons:
+  - **Upload documents** — sends files to the backend for OCR & validation.
+  - **Refresh** in My Uploads view.
+- Each file shows `Selected: <filename>` after selection.
+
+### My Uploads screen
+- Lists the user's uploaded records (filename, type, size, created date, status).
+- Click **View** on a record to see extracted values, activity audit and download option (if file exists and authorized).
+
+---
+
+## End-User Workflows (Step-by-step) ✅
+
+### 1) Register (Create Account)
+1. Click **Register** on the header or the login card.
+2. Fill `Username` (3-50 chars), `Password` (6-172 chars), and optional fields.
+3. Click **Register**.
+- Success: a confirmation toast appears and you can log in.
+- Error: inline message (e.g., `Username exists` or `Password too short`).
+
+### 2) Sign In
+1. Enter `Username` and `Password` on the Sign in card.
+2. Click **Login**.
+- Success: you will see the dashboard with your name, profile summary, and upload cards.
+- Error: `Login failed` (incorrect username/password) shown as a toast.
+
+### 3) Upload Documents (KYC)
+1. On the **Upload documents** card, attach all required files:
+   - **ID Proof** (e.g., Passport, Aadhaar, Driving License)
+   - **Address Proof** (utility bill, passport page with address, Aadhaar)
+   - **Photo** (clear face photo)
+2. Click **Upload documents**.
+3. Wait for the response; the backend runs OCR and returns extracted fields or structured failures.
+- Successful response shows `Documents processed` with extracted preview.
+- If OCR fails for any file, server returns a 400 with `failures` describing which file failed and why. Re-upload the failing file after correcting.
+
+**Allowed types**: `.pdf`, `.jpg`, `.jpeg`, `.png`
+**Max size**: 10 MB per file
+
+> Tip: Use clear, well-lit scans not rotated or blurred. For PDFs, both searchable and image PDFs are supported.
+
+### 4) View results
+1. Open **My Uploads** and find the record.
+2. Click **View** to see extracted fields and activity timeline.
+3. To download the original file (if available), use the **Download** link on the detail view.
+
+---
+
+## Error Messages & Help (Common issues) ⚠️
+
+- **Unsupported file type**
+  - Cause: File has disallowed mime or extension (.exe etc.)
+  - Fix: Use a supported format (.jpg/.png/.pdf)
+
+- **File too large**
+  - Cause: File > 10 MB
+  - Fix: Reduce file size (scan at lower DPI or crop), then re-upload.
+
+- **OCR failed / Image appears blank or too blurry to read**
+  - Cause: Image is unreadable or OCR engine could not extract text.
+  - Fix: Retake the photo or provide a clearer scan; ensure document text is legible.
+
+- **Login failed / Invalid credentials**
+  - Cause: Wrong username or password
+  - Fix: Re-enter credentials, ensure correct capitalization; use registration if you have no account.
+
+- **Username exists**
+  - Cause: Username is already taken during registration
+  - Fix: Choose a different username or contact support to recover access.
+
+- **Unauthorized / 401 / 403**
+  - Cause: Missing or expired token, or insufficient privileges for admin-only endpoints.
+  - Fix: Sign in again; contact support if you're supposed to have higher privileges.
+
+If an issue persists, capture screenshots and file names and reach out to your support team with the details.
+
+---
+
+## Privacy & Security Notes 🔒
+- Uploaded documents are stored under the configured `UPLOAD_DIR` on the server. Only authorized personnel (the account owner and admins) can view associated records.
+- Passwords are stored as hashes only.
+- Do not share your credentials. If you suspect account compromise, contact support and change your password.
+
+---
+
+## Accessibility & Tips ♿
+- Forms have clear labels and large, touch-friendly buttons.
+- Use tab/keyboard navigation: Tab moves between form inputs, Enter submits forms.
+- If you need additional accessibility support (screen readers, larger fonts), contact the support team to discuss accommodations.
+
+---
+
+## FAQs ❓
+Q: How long does OCR take?
+A: Typical small images process in a few seconds; heavy PDFs or low-resource servers may take longer. If OCR fails repeatedly, follow the "OCR failed" steps above.
+
+Q: Can I use my mobile phone to upload?
+A: Yes — use a clear photo and attach it as the photo or document upload. Use the browser's file picker.
+
+Q: Who can see my uploaded documents?
+A: Your account and admins. Admins will only access files for verification, as per organizational policy.
+
+---
+
+## Support & Contact 📞
+If you need help, provide:
+- Your username
+- A description of the problem
+- Screenshots and file names (if relevant)
+
+Contact: support@example.com (replace with your organization's support email)
+
+---
+
+## Appendix — Screenshots / Assets 📸
+Add screenshots here (recommended filenames):
+- `screens/login.png` — Sign in screen
+- `screens/register.png` — Register form
+- `screens/dashboard.png` — Logged-in dashboard view
+- `screens/upload.png` — Upload documents screen
+- `screens/my_uploads.png` — My Uploads list
+- `screens/kyc_detail.png` — KYC detail + audit modal
+
+> How to capture: Use your OS screenshot tool (Win: Win+Shift+S) and save images in `docs/screens/` or attach to support tickets.
+
+---
+
+If you'd like, I can also generate a printable PDF version of this manual or add localized/translated copies — which would you prefer next?`;
+
+    document.getElementById('content').innerHTML = marked.parse(md);
+
+    document.getElementById('printBtn').addEventListener('click', () => window.print());
+    document.getElementById('openMdBtn').addEventListener('click', () => {
+      const w = window.open();
+      w.document.write('<pre>' + md.replace(/</g, '&lt;') + '</pre>');
+      w.document.title = 'END_USER_MANUAL.md (source)';
+    });
+  </script>
+</body>
+</html>

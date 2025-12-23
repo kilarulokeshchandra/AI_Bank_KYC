@@ -1,0 +1,30 @@
+flowchart LR
+  subgraph Users
+    Browser[User Browser / SPA]
+    AdminUser[Admin Console]
+  end
+
+  Browser -->|HTTPS| Frontend[React SPA (3000)]
+  AdminUser -->|HTTPS| Frontend
+
+  Frontend -->|REST: /auth, /kyc, /admin| Backend[FastAPI (8000)]
+
+  Backend -->|SQL read/write| Postgres[(Postgres 5432)]
+  Backend -->|Store files| FileSystem[[uploads/ (local) or S3]]
+  Backend -->|Sync OCR call| OCRModule[OCR module / ai_agent]
+  OCRModule -->|Uses| OCR_Engine[(Paddle / Tesseract / ocrmypdf)]
+
+  Backend -->|HTTP responses| Frontend
+
+  subgraph Optional_Background_Worker
+    Backend -->|enqueue job| Queue[(Redis / RabbitMQ)]
+    Queue --> Worker[OCR Worker(s)]
+    Worker -->|writes| FileSystem
+    Worker -->|writes| Postgres
+    Worker -->|notifies| Backend
+  end
+
+  %% Notes
+  classDef notes fill:#f8f9fb,stroke:#e6eef7;
+  Note1["Notes:\n- For production, move uploads to durable object store (S3).\n- Prefer async OCR (queue + workers) for scalability."]:::notes
+  FileSystem --> Note1

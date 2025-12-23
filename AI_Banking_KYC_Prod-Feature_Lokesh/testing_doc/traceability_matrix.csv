@@ -1,0 +1,12 @@
+Requirement ID,Requirement Title,API Endpoint(s),Test IDs,Test Titles,Priority,Notes
+FR-001,User Registration,POST /auth/register,TC-01; TC-02; TC-18,Register user - happy path; Register duplicate username; Password length validation,High,"Validate username, password, email, phone, DOB"
+FR-002,User Authentication,POST /auth/token,TC-03; TC-04,Login - happy path; Login - invalid password,High,Token issuance and is_admin flag
+FR-003,Profile,GET /auth/me,TC-05; TC-20,Get profile (me); Profile access after logout,Medium,Requires valid token; 401 on missing/invalid token
+FR-004,File Upload (KYC),POST /kyc/upload,TC-06; TC-07; TC-08; TC-17; TC-19,Upload valid KYC files; Unsupported file type; OCR failure; Max file size enforcement; Upload PDF with OCR,High,"Covers mime types, size limit, OCR, PDF/Img paths"
+FR-005,View my uploads,GET /kyc/me,TC-09,List my uploads,Medium,Verify records and ordering
+FR-006,KYC detail & download,GET /kyc/{id}; GET /kyc/{id}/file,TC-10; TC-11,KYC detail view (owner); Download KYC file (owner),High,Owner or admin only; check 403/404
+FR-007,Admin: list users and user KYC,GET /admin/users; GET /admin/users/{id}/kyc; GET /admin/users/{id}/audit,TC-12,Admin list users,High,403 for non-admins
+FR-008,Admin upload for user,POST /admin/users/{id}/kyc/upload,TC-13,Admin upload for user,Medium,Audit entry should include admin username
+FR-009,Admin update KYC status,PATCH /admin/kyc/{id},TC-14,Admin update KYC status,High,"Allowed statuses: Pending, Success, Failed, Approved, Rejected"
+FR-010,Audit Trail,Audit on mutating endpoints; GET /kyc/{id}/audit,TC-15,Audit trail creation,Medium,"Verify action, actor, timestamp and kyc metadata"
+FR-011,Error Handling and Input Validation,Various endpoints,TC-16,Authorization checks (protected endpoints),High,Cover 400/401/403/404 responses
